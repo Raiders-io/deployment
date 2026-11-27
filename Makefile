@@ -89,6 +89,7 @@ no-monitoring:
 up-monitoring: network
 	@$(MAKE) monitoring
 	$(COMPOSE_MON) up -d --force-recreate --remove-orphans
+	$(MAKE) print-url
 
 down-monitoring:
 	@$(MAKE) no-monitoring
