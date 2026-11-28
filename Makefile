@@ -1,8 +1,12 @@
-.PHONY : all clean fclean re debug debug-print
 NO_DIR = --no-print-directory
 MAKE := $(MAKE) $(NO_DIR)
 # MAKE := $(MAKE) -j $(NO_DIR)
 NAME = ft_transcendance
+
+PROJECT := srcs
+COMPOSE := docker compose -f srcs/compose.yml -p $(PROJECT)
+COMPOSE_MON := $(COMPOSE) --profile monitoring
+BUILT_IMAGES := api-gateway:local frontend-builder:local
 
 USER = $(shell whoami)
 
@@ -11,12 +15,12 @@ all:
 
 rebuild:
 	@$(MAKE) network
-	docker compose -f srcs/compose.yml up -d --build --force-recreate --remove-orphans
+	$(COMPOSE) up -d --build --force-recreate --remove-orphans
 	@$(MAKE) print-url
 
 $(NAME):
 	@$(MAKE) network
-	docker compose -f srcs/compose.yml up -d --remove-orphans
+	$(COMPOSE) up -d --remove-orphans
 	@$(MAKE) print-url
 
 build-all:
@@ -64,13 +68,16 @@ print-url:
 	@echo "\nURL : https://$(shell hostname):4443/ \n"
 
 up: network
-	docker compose -f srcs/compose.yml up -d
+	$(COMPOSE) up -d
 	
 down:
-	docker compose -f srcs/compose.yml down -v
+	$(COMPOSE) down
+
+down-v:
+	$(COMPOSE) down -v
 
 reload-config:
-	docker compose -f srcs/compose.yml exec nginx nginx -s reload
+	$(COMPOSE) exec nginx nginx -s reload
 
 monitoring:
 	cd srcs/nginx/ && ./use_monitoring.sh yes
@@ -80,46 +87,52 @@ no-monitoring:
 
 up-monitoring: network
 	@$(MAKE) monitoring
-	docker compose -f srcs/compose.yml --profile monitoring up -d --force-recreate --remove-orphans
+	$(COMPOSE_MON) up -d --force-recreate --remove-orphans
 
 down-monitoring:
 	@$(MAKE) no-monitoring
 	@$(MAKE) reload-config || true
-	docker compose -f srcs/compose.yml --profile monitoring down
+	$(COMPOSE_MON) down
 
 down-v-monitoring:
 	@$(MAKE) no-monitoring
 	@$(MAKE) reload-config || true
-	docker compose -f srcs/compose.yml --profile monitoring down -v
+	$(COMPOSE_MON) down -v
 
 ls: list
 list:
-	docker ps
+	@docker ps --filter label=com.docker.compose.project=$(PROJECT)
 
 status:
-	docker ps
+	@docker ps --filter label=com.docker.compose.project=$(PROJECT)
 
 status-all:
-	docker ps -a
+	@docker ps -a --filter label=com.docker.compose.project=$(PROJECT)
 
-stop-all:
-	docker stop $(shell docker ps -q)
+stop:
+	@$(COMPOSE) stop
+
+stop-all: stop
 
 clean:
-clean-all:
-	docker system prune --all -f
+	@$(COMPOSE) rm -f
+	@docker image rm -f $(BUILT_IMAGES) 2>/dev/null || true
+
+clean-all: clean
 
 clean-all-volumes:
-	docker volume rm $(shell docker volume ls -q)
+	@docker volume ls -q --filter label=com.docker.compose.project=$(PROJECT) | xargs -r docker volume rm || true
 
 reset:
-	@$(MAKE) stop-all || true
-	@$(MAKE) clean-all  || true
+	@$(MAKE) stop || true
+	@$(MAKE) down || true
+	@$(MAKE) clean-all || true
 	@$(MAKE) clean-all-volumes || true
-	@$(MAKE) rm-volumes
 
 fclean:
+	@$(MAKE) down-v
 	@$(MAKE) clean-all
+	@$(MAKE) clean-all-volumes
 
 re:
 	@$(MAKE) fclean
@@ -127,3 +140,6 @@ re:
 
 debug-print:
 	@ls -Al -R --color=auto --ignore=.git
+
+.PHONY : all clean clean-all clean-all-volumes fclean re debug debug-print \
+         stop stop-all down down-v reset list status status-all
