@@ -577,10 +577,12 @@
     "links": [],
     "liveNow": false,
     "preload": false,
-    "tags": [],
+    "tags": [
+      "prometheus"
+    ],
     "timeSettings": {
       "timezone": "browser",
-      "from": "now-1h",
+      "from": "now-5m",
       "to": "now",
       "autoRefresh": "15s",
       "autoRefreshIntervals": [
