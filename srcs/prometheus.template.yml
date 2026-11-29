@@ -68,3 +68,8 @@ scrape_configs:
     metrics_path: /private/exam/metrics
     static_configs:
       - targets: ['exam-api:3333']
+
+  - job_name: "auth-api"
+    metrics_path: /private/auth/metrics
+    static_configs:
+      - targets: ['auth-api:3333']
