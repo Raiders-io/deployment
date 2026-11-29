@@ -77,6 +77,7 @@ down-v:
 	$(COMPOSE) down -v
 
 reload-config:
+	$(COMPOSE) up -d --force-recreate api-gateway
 	$(COMPOSE) exec nginx nginx -s reload
 
 monitoring:
