@@ -28,6 +28,7 @@ build-all:
 	@$(MAKE) build-ObjectStorage
 	@$(MAKE) build-Backend-Auth-Service
 	@$(MAKE) build-Backend-Messaging-Service
+	@$(MAKE) build-Backend-User-Service
 	@$(MAKE) build-Backend-Lesson
 	@$(MAKE) build-Backend-Exam
 	@$(MAKE) print-url
