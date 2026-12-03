@@ -9,6 +9,10 @@ COMPOSE := docker compose -f srcs/compose.yml -p $(PROJECT)
 COMPOSE_MON := $(COMPOSE) --profile monitoring
 BUILT_IMAGES := api-gateway:local frontend-builder:local
 
+# Colors for status lines (bold cyan / reset)
+INFO  = \033[1;36m
+RESET = \033[0m
+
 USER = $(shell whoami)
 
 all:
@@ -68,9 +72,10 @@ env-force:
 	@$(ENV_FILE_SCRIPT) --non-interactive --force
 
 network:
-	docker network inspect public-network >/dev/null 2>&1 || docker network create public-network
-	docker network inspect api-network >/dev/null 2>&1 || docker network create --internal api-network
-	docker network inspect monitoring-network >/dev/null 2>&1 || docker network create --internal monitoring-network
+	@printf '$(INFO)==> Generating networks $(RESET)\n'
+	@docker network inspect public-network >/dev/null 2>&1 || docker network create public-network
+	@docker network inspect api-network >/dev/null 2>&1 || docker network create --internal api-network
+	@docker network inspect monitoring-network >/dev/null 2>&1 || docker network create --internal monitoring-network
 
 print-url:
 	@echo "\nURL : https://$(shell hostname):4443/ \n"
