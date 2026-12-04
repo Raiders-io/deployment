@@ -56,7 +56,6 @@ services:
       - VITE_API_URL=${VITE_API_URL:?}
     image: frontend-builder:local
     volumes:
-      - frontend-builder-dir:/app/:rw
       - nginx-html:/app/dist:rw
     restart: no
 
@@ -160,12 +159,6 @@ volumes:
       type: none
       o: bind
       device: ./nginx/private
-  frontend-builder-dir:
-    driver: local
-    driver_opts:
-      type: none
-      o: bind
-      device: ./Frontend/
   prometheus-storage:
   grafana-storage:
   esdata:

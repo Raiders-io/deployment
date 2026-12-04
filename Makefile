@@ -3,7 +3,7 @@ MAKE := $(MAKE) $(NO_DIR)
 # MAKE := $(MAKE) -j $(NO_DIR)
 NAME = ft_transcendance
 
-PROJECT := srcs
+PROJECT := deployment
 ENV_FILE_SCRIPT = ./setup_env.sh
 COMPOSE := docker compose -f srcs/compose.yml -p $(PROJECT)
 COMPOSE_MON := $(COMPOSE) --profile monitoring
@@ -24,7 +24,7 @@ rebuild:
 	@$(MAKE) print-url
 
 $(NAME): env network
-	@$(MAKE) network
+	@$(MAKE) build-Frontend
 	$(COMPOSE) up -d --remove-orphans
 	@$(MAKE) print-url
 
@@ -42,6 +42,9 @@ build_parallel: all build-ObjectStorage build-Backend-Lesson build-Backend-Auth-
 
 quick:
 	$(MAKE) build_parallel -j$(shell grep -c processor /proc/cpuinfo) -l 1.75
+
+build-Frontend:
+	$(COMPOSE) build frontend-builder
 
 build-ObjectStorage:
 	cd ../ObjectStorage && $(MAKE) env all
