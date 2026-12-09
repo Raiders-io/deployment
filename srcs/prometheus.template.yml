@@ -60,7 +60,7 @@ scrape_configs:
       - targets: ['lesson-api:3333']
 
   - job_name: "user-api"
-    metrics_path: /private/user/metrics
+    metrics_path: /private/profile/metrics
     static_configs:
       - targets: ['user-api:3333']
 

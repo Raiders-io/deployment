@@ -4,7 +4,6 @@
 
 _This project has been created as part of the 42 curriculum by ppontet._
 
-
 ## Introduction
 
 This project provides the reverse proxy for the project [Transcendence](https://github.com/Raiders-io/Transcendence) and the monitoring layer. You can access the frontend at `https://${hostname}$:4443/`.
@@ -21,7 +20,7 @@ This project provides the reverse proxy for the project [Transcendence](https://
 
 LLM was used to debug nginx config files.
 
-## Installation ##
+## Installation
 
 You will need to use `docker`, if you don't have permissions to execute `docker compose` or anything related, please use a VM.
 
@@ -30,11 +29,11 @@ To properly setup the project, you need to create a `.env` file in `srcs/`. The 
 
 Please setup the `.env` file with all the required values and don't push it with VCS.
 
-## Virtual Machines ##
+## Virtual Machines
 
 If you are using a virtual machines, these commands will help you.
 
-### How to send this project to your REMOTE ###
+### How to send this project to your REMOTE
 
 If you are working on the project, you should work on HOST as all your tools are already installed. You should only build and execute on REMOTE.
 If it's not present :
@@ -43,14 +42,14 @@ If it's not present :
 make save
 ```
 
-### Links ###
+### Links
 
 - [Grafana](http://127.0.0.1:3000/)
 - [Prometheus](http://127.0.0.1:9090/)
 
-### Resources ###
+### Resources
 
-#### DevOps ####
+#### DevOps
 
 - [Docker : publish your images](https://docs.docker.com/get-started/introduction/build-and-push-first-image/)
 - [Docker : Grafana](https://hub.docker.com/r/grafana/grafana)
