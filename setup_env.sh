@@ -21,7 +21,6 @@ create_env()
 		confirm=${confirm:-y} # Default to 'y' if no input is provided
 		if ! [[ $confirm == [yY] || $confirm == [yY][eE][sS] ]]; then
 			echo "Not replacing the file."
-			# echo "Setup cancelled."
 			exit 0
 		fi
 	fi
@@ -33,7 +32,6 @@ configure_nginx()
 	chmod +x "${NGINX_DIR}/generate_certs.sh"
 	chmod +x "${NGINX_DIR}/set_server_name.sh"
 	"${NGINX_DIR}/generate_certs.sh"
-    # "${NGINX_DIR}/set_server_name.sh" interactive
     "${NGINX_DIR}/set_server_name.sh" use_hostname
 }
 
