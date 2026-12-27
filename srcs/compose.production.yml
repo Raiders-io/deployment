@@ -42,6 +42,17 @@ services:
       - gateway-network
     restart: always
 
+  frontend-builder:
+    container_name: frontend-builder
+    build:
+      context: ./Frontend
+    environment:
+      - VITE_API_URL=${VITE_API_URL:?}
+    image: frontend-builder:local
+    volumes:
+      - nginx-html:/app/dist:rw
+    restart: no
+
   redis:
     image: redis:8.10.0-alpine3.23
     container_name: redis

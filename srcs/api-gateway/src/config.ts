@@ -136,12 +136,12 @@ export function readConfig(): GatewayConfig {
   // Validate slowdown config
   if (
     config.slowdown === undefined ||
-    (config.slowdown !== false && 
-     (typeof config.slowdown !== "object" ||
-      typeof config.slowdown.windowMs !== "number" ||
-      typeof config.slowdown.delayAfter !== "number" ||
-      typeof config.slowdown.delayMs !== "number" ||
-      typeof config.slowdown.maxDelayMs !== "number"))
+    (config.slowdown !== false &&
+      (typeof config.slowdown !== "object" ||
+        typeof config.slowdown.windowMs !== "number" ||
+        typeof config.slowdown.delayAfter !== "number" ||
+        typeof config.slowdown.delayMs !== "number" ||
+        typeof config.slowdown.maxDelayMs !== "number"))
   ) {
     throw new Error(
       `Invalid gateway configuration in ${configPath}: 'slowdown' must be false or a valid configuration object`,
@@ -151,11 +151,11 @@ export function readConfig(): GatewayConfig {
   // Validate rateLimit config
   if (
     config.rateLimit === undefined ||
-    (config.rateLimit !== false && 
-     (typeof config.rateLimit !== "object" ||
-      typeof config.rateLimit.windowMs !== "number" ||
-      typeof config.rateLimit.limit !== "number" ||
-      typeof config.rateLimit.message !== "string"))
+    (config.rateLimit !== false &&
+      (typeof config.rateLimit !== "object" ||
+        typeof config.rateLimit.windowMs !== "number" ||
+        typeof config.rateLimit.limit !== "number" ||
+        typeof config.rateLimit.message !== "string"))
   ) {
     throw new Error(
       `Invalid gateway configuration in ${configPath}: 'rateLimit' must be false or a valid configuration object`,
