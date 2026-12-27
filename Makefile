@@ -5,7 +5,8 @@ NAME = ft_transcendance
 
 PROJECT := deployment
 ENV_FILE_SCRIPT = ./setup_env.sh
-COMPOSE := docker compose -f srcs/compose.yml -p $(PROJECT)
+COMPOSE_FILE := srcs/compose.yml
+COMPOSE := docker compose -f $(COMPOSE_FILE) -p $(PROJECT)
 COMPOSE_MON := $(COMPOSE) --profile monitoring
 BUILT_IMAGES := api-gateway:local frontend-builder:local
 

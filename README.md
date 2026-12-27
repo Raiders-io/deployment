@@ -29,6 +29,15 @@ To properly setup the project, you need to create a `.env` file in `srcs/`. The 
 
 Please setup the `.env` file with all the required values and don't push it with VCS.
 
+### Production deployment
+
+`srcs/compose.production.yml` runs the API gateway from the `main` image published to GitHub Container Registry.
+
+```sh
+make network
+make COMPOSE_FILE=srcs/compose.production.yml up
+```
+
 ## Virtual Machines
 
 If you are using a virtual machines, these commands will help you.
